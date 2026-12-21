@@ -97,5 +97,43 @@ def show_division(filename=None):
 
     plt.show()
 
+def draw_triangulation(ax, result, points, title=""):
+    """Draw all triangles, the hull and the points"""
+    for triangle in result.triangles:
+        xs = []
+        ys = []
+        for point in triangle:
+            xs.append(float(point.x))
+            ys.append(float(point.y))
+        ax.fill(xs, ys, facecolor="lightblue", edgecolor="tab:blue", linewidth=0.8)
+
+    xs = []
+    ys = []
+    for point in result.hull + [result.hull[0]]:
+        xs.append(float(point.x))
+        ys.append(float(point.y))
+    ax.plot(xs, ys, color="tab:red", linewidth=2)
+
+    draw_points(ax, points)
+    ax.set_title(f"{title} (n = {len(points)}, triangles = {len(result.triangles)})")
+
+def show_triangulation(filename=None):
+    """Draw the complete triangulation for four examples"""
+    fig, axes = plt.subplots(2, 2, figsize=(11, 11))
+
+    points = random_points(60, seed=1)
+    draw_triangulation(axes[0][0], triangulate(points), points, "random")
+    points = collinear_points(10, 2, 1)
+    draw_triangulation(axes[0][1], triangulate(points), points, "collinear")
+    points = grid_points(5, 6)
+    draw_triangulation(axes[1][0], triangulate(points), points, "grid")
+    points = circle_points(24)
+    draw_triangulation(axes[1][1], triangulate(points), points, "circle")
+
+    fig.tight_layout()
+    if filename is not None:
+        fig.savefig(filename)
+    plt.show()
+
 if __name__ == "__main__":
-    show_division("docs/division.png")
+    show_triangulation("docs/triangulation.png")

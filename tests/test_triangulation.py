@@ -40,3 +40,38 @@ def test_division_never_leaves_a_single_point():
 
     points = grid_points(3, 3)
     assert base_groups(points) == [points[0:2], points[2:4], points[4:6], points[6:9]]
+
+def double_area(polygon):
+    """Twice the area of a counterclockwise convex polygon"""
+    total = 0
+    for i in range(1, len(polygon) - 1):
+        total = total + cross(polygon[0], polygon[i], polygon[i + 1])
+
+    return total
+
+def check_triangulation(points):
+    """No flat triangles, the right number of them and they cover the hull"""
+    result = triangulate(points)
+
+    area = 0
+    for a, b, c in result.triangles:
+        assert orientation(a, b, c) == LEFT
+        area = area + cross(a, b, c)
+
+    assert len(result.triangles) == 2 * len(points) - len(result.hull) - 2
+    assert area == double_area(result.hull)
+
+def test_merging_does_not_swallow_a_point():
+    points = [(0, 0), (0, 4), (2, 1), (4, 0)]
+    result = triangulate(points)
+    assert len(result.triangles) == 3
+    for triangle in result.triangles:
+        assert Point(2, 1) in triangle
+
+def test_triangles_cover_by_the_whole_hull():
+    for seed in range(200):
+        for size in [100, 5]:
+            check_triangulation(random_points(30, size=size, seed=seed))
+
+    check_triangulation(grid_points(5, 6))
+    check_triangulation(circle_points(50))

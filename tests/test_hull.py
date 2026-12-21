@@ -75,3 +75,14 @@ def test_bridges_between_big_hulls():
             points = random_points(40, size=size, seed=seed)
             left_points, right_points = split_in_half(points)
             check_bridges(make_hull(left_points), make_hull(right_points))
+
+def test_hull_after_merging_is_the_convex_hull_of_all_points():
+    for seed in range(200):
+        for size in [100, 5]:
+            points = random_points(30, size=size, seed=seed)
+            assert triangulate(points).hull == make_hull(points)
+
+    for dx, dy in [(2, 1), (1, 0), (0, 1)]:
+        for n in range(4, 20):
+            points = collinear_points(n, dx, dy)
+            assert triangulate(points).hull == make_hull(points)
