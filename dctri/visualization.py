@@ -2,6 +2,11 @@
 
 import matplotlib.pyplot as plt
 from dctri.generators import *
+from dctri.triangulation import *
+
+# Colors for groups from base cases
+GROUP_COLORS = ["tab:blue", "tab:orange", "tab:green", "tab:red",
+                "tab:purple", "tab:brown", "tab:pink", "tab:olive"]
 
 def draw_points(ax, points, color="black", title=""):
     xs = []
@@ -13,6 +18,55 @@ def draw_points(ax, points, color="black", title=""):
     ax.scatter(xs, ys, color=color, s=15)
     ax.set_title(f"{title} (n = {len(points)})")
     ax.set_aspect("equal")
+
+def draw_split_lines(ax, points, depth=0):
+    """Draw a vertical dashed line for every split of the recursion"""
+    if len(points) <= 3:
+        return
+
+    left, right = split_in_half(points)
+
+    x = float(left[-1].x + right[0].x) / 2
+
+    ys = []
+    for point in points:
+        ys.append(float(point.y))
+
+    width = 3 / (depth + 1)
+    ax.plot([x, x], [min(ys), max(ys)], "--", color="gray", linewidth=width, zorder=0)
+
+    draw_split_lines(ax, left, depth+1)
+    draw_split_lines(ax, right, depth + 1)
+
+def draw_base_case(ax, result, color):
+    """Draw the triangles and the hull of one base case"""
+    for triangle in result.triangles:
+        xs = []
+        ys = []
+        for point in triangle:
+            xs.append(float(point.x))
+            ys.append(float(point.y))
+        ax.fill(xs, ys, color=color, alpha=0.25)
+
+    # Hull
+    xs = []
+    ys = []
+    for point in result.hull + [result.hull[0]]:
+        xs.append(float(point.x))
+        ys.append(float(point.y))
+    ax.plot(xs, ys, color=color, linewidth=1.5)
+
+def draw_division(ax, points, title=""):
+    """Draw how the recursion divides the points and what the base cases give"""
+    groups = base_groups(points)
+
+    for i in range(len(groups)):
+        color = GROUP_COLORS[i % len(GROUP_COLORS)]
+        draw_base_case(ax, triangulate_base(groups[i]), color)
+        draw_points(ax, groups[i], color)
+
+    draw_split_lines(ax, points)
+    ax.set_title(f"{title} (n = {len(points)}, groups = {len(groups)})")
 
 def show_examples(filename=None):
     """Draw one example of every generator and 
@@ -30,5 +84,18 @@ def show_examples(filename=None):
         fig.savefig(filename)
     plt.show()
 
+def show_division(filename=None):
+    """Draw the division into base cases for two examples"""
+    fig, axes = plt.subplots(1, 2, figsize=(12, 6))
+
+    draw_division(axes[0], random_points(22, seed=3), "random")
+    draw_division(axes[1], grid_points(4, 5), "grid")
+
+    fig.tight_layout()
+    if filename is not None:
+        fig.savefig(filename)
+
+    plt.show()
+
 if __name__ == "__main__":
-    show_examples("docs/points.png")
+    show_division("docs/division.png")
