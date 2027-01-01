@@ -107,12 +107,13 @@ def draw_triangulation(ax, result, points, title=""):
             ys.append(float(point.y))
         ax.fill(xs, ys, facecolor="lightblue", edgecolor="tab:blue", linewidth=0.8)
 
-    xs = []
-    ys = []
-    for point in result.hull + [result.hull[0]]:
-        xs.append(float(point.x))
-        ys.append(float(point.y))
-    ax.plot(xs, ys, color="tab:red", linewidth=2)
+    if len(result.hull) > 0:
+        xs = []
+        ys = []
+        for point in result.hull + [result.hull[0]]:
+            xs.append(float(point.x))
+            ys.append(float(point.y))
+        ax.plot(xs, ys, color="tab:red", linewidth=2)
 
     draw_points(ax, points)
     ax.set_title(f"{title} (n = {len(points)}, triangles = {len(result.triangles)})")

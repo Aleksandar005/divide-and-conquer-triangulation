@@ -1,6 +1,7 @@
 """Tests for dctri/triangulation.py"""
 
-from itertools import permutations
+from itertools import combinations, permutations
+import random
 
 from dctri.geometry import *
 from dctri.generators import *
@@ -88,3 +89,41 @@ def test_thousands_of_small_random_sets():
     for seed in range(1000):
         for n in [4, 7, 12]:
             check_triangulation(random_points(n, size = 4, seed = seed))
+
+def test_every_subset_of_a_small_grid():
+    # Mreza 3 x 3 ima 9 tacaka. Proveravamo svaki izbor od bar 2 tacke
+    grid = grid_points(3, 3)
+    for n in range(2, 10):
+        for subset in combinations(grid, n):
+            check_triangulation(subset)
+
+def test_long_line_and_one_point_off_it():
+    # Vodoravna, uspravna i kosa prava, svaka sa tri polozaja dodatne tacke
+    for dx, dy in [(1, 0), (0, 1), (2, 1)]:
+        line = collinear_points(20, dx, dy)
+        for extra in [Point(-5, 3), Point(7, 8), Point(100, 3)]:
+            points = line + [extra]
+            check_triangulation(points)
+            # Svaki od 19 delova prave pravi po jedan trougao sa dodatnom tackom
+            
+            assert len(triangulate(points).triangles) == 19
+
+def test_duplicates_and_order_do_not_matter():
+    for seed in range(50):
+        points = random_points(30, size = 8, seed = seed)
+        # Svaku tacku ponovimo tri puta i sve ispremenstamo
+        repeated = points * 3
+        random.Random(seed).shuffle(repeated)
+        assert triangulate(repeated) == triangulate(points)
+
+def test_huge_coordinates_are_still_exact():
+    big = 10 ** 20
+    points = []
+    for i in range(-4, 5):
+        points.append(Point(i * big, i * big))
+    assert triangulate(points).triangles == []
+
+    # Srednju tacku pomerimo samo za 1, pa vise nisu sve na istoj pravoj
+    points[4] = Point(0, 1)
+    check_triangulation(points)
+    assert len(triangulate(points).triangles) == 7
