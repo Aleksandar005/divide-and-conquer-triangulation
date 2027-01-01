@@ -9,6 +9,16 @@ class Triangulation(NamedTuple):
     triangles: list
     hull: list
 
+class Step(NamedTuple):
+    """One moment of the algorithm, used for the animation"""
+    kind: str
+    data: object
+
+def record(steps, kind, data):
+    """Write one step into the list, if somebody asked for it"""
+    if steps is not None:
+        steps.append(Step(kind, data))
+
 def triangulate_two(a, b):
     return Triangulation([], [a, b])
 
@@ -40,7 +50,7 @@ def split_in_half(points):
 
     return left, right
 
-def fill_gap(left, right, lower, upper):
+def fill_gap(left, right, lower, upper, steps=None):
     """Triangles between two hulls, from the lower to the upper bridge"""
     triangles = []
     a, b = lower
@@ -60,6 +70,8 @@ def fill_gap(left, right, lower, upper):
         else:
             triangles.append((left[a], right[b], right[next_b]))
             b = next_b
+
+        record(steps, "triangle", triangles[-1])
 
     return triangles
 
@@ -86,30 +98,39 @@ def join_hulls(left, right, lower, upper):
 
     return hull
 
-def merge(left, right):
+def merge(left, right, steps=None):
     """Join two neighbouring triangulations into one"""
     lower = lower_bridge(left.hull, right.hull)
     upper = upper_bridge(left.hull, right.hull)
 
-    new_triangles = fill_gap(left.hull, right.hull, lower, upper)
+    record(steps, "lower", (left.hull[lower[0]], right.hull[lower[1]]))
+    record(steps, "upper", (left.hull[upper[0]], right.hull[upper[1]]))
+
+    new_triangles = fill_gap(left.hull, right.hull, lower, upper, steps)
     triangles = left.triangles + right.triangles + new_triangles
 
     hull = join_hulls(left.hull, right.hull, lower, upper)
+    record(steps, "merged", hull)
+
     return Triangulation(triangles, hull)
 
-def triangulate_sorted(points):
-    """Triangulate points that are sorted and have no diplicates"""
+def triangulate_sorted(points, steps=None):
+    """Triangulate points that are sorted and have no duplicates"""
     if len(points) <= 3:
-        return triangulate_base(points)
+        result = triangulate_base(points)
+        record(steps, "base", result)
+        return result
 
     left_points, right_points = split_in_half(points)
+    record(steps, "split", (left_points, right_points))
 
-    left = triangulate_sorted(left_points)
-    right = triangulate_sorted(right_points)
+    left = triangulate_sorted(left_points, steps)
+    right = triangulate_sorted(right_points, steps)
 
-    return merge(left, right)
+    return merge(left, right, steps)
+ 
 
-def triangulate(coordinates):
+def triangulate(coordinates, steps=None):
     """Main function"""
     points = prepare_points(coordinates)
 
@@ -118,7 +139,7 @@ def triangulate(coordinates):
     if len(points) == 1:
         return Triangulation([], [points[0]])
 
-    return triangulate_sorted(points)
+    return triangulate_sorted(points, steps)
 
 def base_groups(points):
     """Groups of points that end up in the base cases, from left to right"""
