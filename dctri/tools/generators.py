@@ -3,7 +3,7 @@
 import math
 import random
 
-from dctri.geometry import *
+from dctri.algorithm.geometry import *
 
 def random_points(n, size = 100, seed = None):
     """n different random points with integer coordinates

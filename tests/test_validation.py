@@ -1,7 +1,7 @@
-"""Tests for dctri/validation.py: each check must catch a broken triangulation"""
+"""Tests for dctri/tools/validation.py: each check must catch a broken triangulation"""
 
-from dctri.geometry import *
-from dctri.validation import *
+from dctri.algorithm.geometry import *
+from dctri.tools.validation import *
 
 # Kvadrat iz kog pravimo namerno pokvarene triangulacije
 A = Point(0, 0)

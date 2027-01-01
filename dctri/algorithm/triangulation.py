@@ -1,8 +1,8 @@
 """Divide and conque triangulation of a point set"""
 
 from typing import NamedTuple
-from dctri.geometry import *
-from dctri.hull import *
+from dctri.algorithm.geometry import *
+from dctri.algorithm.hull import *
 
 class Triangulation(NamedTuple):
     """Result of the algorithm for one group of points"""

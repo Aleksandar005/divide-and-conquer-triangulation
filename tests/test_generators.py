@@ -1,9 +1,9 @@
-"""Tests for dctri/generators.py"""
+"""Tests for dctri/tools/generators.py"""
 
 import pytest
 
-from dctri.generators import *
-from dctri.geometry import *
+from dctri.tools.generators import *
+from dctri.algorithm.geometry import *
 
 def test_random_points_reproducibile_and_fill_whole_square():
     assert random_points(50, seed=7) == random_points(50, seed = 7)

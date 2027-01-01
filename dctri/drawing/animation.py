@@ -1,7 +1,7 @@
 """Animation of the algorithm, step by step"""
 
-from dctri.generators import *
-from dctri.triangulation import *
+from dctri.tools.generators import *
+from dctri.algorithm.triangulation import *
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 from matplotlib.widgets import Button

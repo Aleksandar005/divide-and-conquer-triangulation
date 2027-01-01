@@ -1,6 +1,6 @@
 """Convex hull helpers: moving along a hull and finding bridges"""
 
-from dctri.geometry import *
+from dctri.algorithm.geometry import *
 
 def rightmost_index(hull):
     """Index of the rightmost point of the hull"""

@@ -1,6 +1,6 @@
 """Tests for the recorder steps, which the animation is made from"""
 
-from dctri.animation import *
+from dctri.drawing.animation import *
 
 def check_steps(points):
     """The recorded steps must lead to the same result as the algorithm"""

@@ -1,9 +1,9 @@
-"""Tests for dctri/geometry.py"""
+"""Tests for dctri/algorithm/geometry.py"""
 
 from fractions import Fraction
 import pytest
 
-from dctri.geometry import *
+from dctri.algorithm.geometry import *
 
 def test_orientation_basic_cases():
     a = make_point(0, 0)

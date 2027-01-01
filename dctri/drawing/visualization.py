@@ -1,8 +1,8 @@
 """Drawing of points with matplotlib"""
 
 import matplotlib.pyplot as plt
-from dctri.generators import *
-from dctri.triangulation import *
+from dctri.tools.generators import *
+from dctri.algorithm.triangulation import *
 
 # Colors for groups from base cases
 GROUP_COLORS = ["tab:blue", "tab:orange", "tab:green", "tab:red",

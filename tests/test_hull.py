@@ -1,9 +1,9 @@
-"""Tests for dctri/hull.py"""
+"""Tests for dctri/algorithm/hull.py"""
 
-from dctri.geometry import *
-from dctri.generators import *
-from dctri.hull import *
-from dctri.triangulation import *
+from dctri.algorithm.geometry import *
+from dctri.tools.generators import *
+from dctri.algorithm.hull import *
+from dctri.algorithm.triangulation import *
 
 def slow_bridge(left, right, wrong_side):
     """Try all pairs (a, b), no point may be on the wrong side of the line ab"""

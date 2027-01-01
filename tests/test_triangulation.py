@@ -1,12 +1,12 @@
-"""Tests for dctri/triangulation.py"""
+"""Tests for dctri/algorithm/triangulation.py"""
 
 from itertools import combinations, permutations
 import random
 
-from dctri.geometry import *
-from dctri.generators import *
-from dctri.triangulation import *
-from dctri.validation import *
+from dctri.algorithm.geometry import *
+from dctri.tools.generators import *
+from dctri.algorithm.triangulation import *
+from dctri.tools.validation import *
 
 def test_three_points_give_counterclockwise_triangle_in_any_order():
     for order in permutations([(5, 1), (0, 0), (2, 4)]):

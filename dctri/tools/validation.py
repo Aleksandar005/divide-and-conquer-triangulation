@@ -1,6 +1,6 @@
 """Check that a triangulation is correct"""
 
-from dctri.geometry import *
+from dctri.algorithm.geometry import *
 
 def all_points_used(points, triangles):
     """True if every point is a vertex of at least one triangle"""
