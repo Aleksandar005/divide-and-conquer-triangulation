@@ -5,6 +5,7 @@ from itertools import permutations
 from dctri.geometry import *
 from dctri.generators import *
 from dctri.triangulation import *
+from dctri.validation import *
 
 def test_three_points_give_counterclockwise_triangle_in_any_order():
     for order in permutations([(5, 1), (0, 0), (2, 4)]):
@@ -50,7 +51,7 @@ def double_area(polygon):
     return total
 
 def check_triangulation(points):
-    """No flat triangles, the right number of them and they cover the hull"""
+    """All the checks that a correct triangulation has to pass"""
     result = triangulate(points)
 
     area = 0
@@ -60,6 +61,12 @@ def check_triangulation(points):
 
     assert len(result.triangles) == 2 * len(points) - len(result.hull) - 2
     assert area == double_area(result.hull)
+
+    # Kad su sve tacke na jednoj pravoj, trouglova nema, pa ni temena
+    if len(result.triangles) > 0:
+        assert all_points_used(points, result.triangles)
+    assert no_points_inside(points, result.triangles)
+    assert no_edges_cross(result.triangles)
 
 def test_merging_does_not_swallow_a_point():
     points = [(0, 0), (0, 4), (2, 1), (4, 0)]
@@ -75,3 +82,9 @@ def test_triangles_cover_by_the_whole_hull():
 
     check_triangulation(grid_points(5, 6))
     check_triangulation(circle_points(50))
+
+def test_thousands_of_small_random_sets():
+    # Mreza 5 x 5 ima malo mesta, pa su kolinearne tacke i isti x vrlo cesti
+    for seed in range(1000):
+        for n in [4, 7, 12]:
+            check_triangulation(random_points(n, size = 4, seed = seed))
