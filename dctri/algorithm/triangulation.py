@@ -1,4 +1,4 @@
-"""Divide and conque triangulation of a point set"""
+"""Divide and conquer triangulation of a point set"""
 
 from typing import NamedTuple
 from dctri.algorithm.geometry import *

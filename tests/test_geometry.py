@@ -1,7 +1,6 @@
 """Tests for dctri/algorithm/geometry.py"""
 
 from fractions import Fraction
-import pytest
 
 from dctri.algorithm.geometry import *
 

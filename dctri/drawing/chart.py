@@ -1,7 +1,6 @@
 """Chart of the running times of both algorithms"""
 
 import math
-import sys
 
 import matplotlib.pyplot as plt
 from dctri.tools.benchmark import *
