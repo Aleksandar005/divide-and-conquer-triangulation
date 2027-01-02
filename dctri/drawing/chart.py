@@ -30,7 +30,7 @@ def show_benchmark(filename):
 
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.plot(NAIVE_SIZES, naive_times, color="tab:orange", marker="o", label="Naive")
-    ax.plot(FAST_SIZES, fast_times, color="tab:blue", marker="o", label="Divide and conque")
+    ax.plot(FAST_SIZES, fast_times, color="tab:blue", marker="o", label="Divide and conquer")
     draw_guide(ax, NAIVE_SIZES, naive_times, n_cubed, "n^3")
     draw_guide(ax, FAST_SIZES, fast_times, n_log_n, "n log n")
 
